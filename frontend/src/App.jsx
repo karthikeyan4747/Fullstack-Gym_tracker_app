@@ -32,6 +32,12 @@ function App() {
     })
   }
 
+  const deletebtn = (id) => {
+    axios.delete(`http://localhost:3000/gym/${id}`).then(()=>{
+      fetchgym();
+    })
+  }
+
   return(
     <div>
       <h1>Gym_Tracker</h1>
@@ -51,9 +57,12 @@ function App() {
 
       <ul>
         {data.map(datas => (
-          <li key={datas.id}>Exersice:{datas.exercise}<br /><br />Sets:{datas.sets}<br /><br />Reps:{datas.reps}<br /> <br /> Weight:{datas.weight}<br /><br /><br /><br /></li>
-          
+          <div>
+          <li key={datas.id}>Exersice:{datas.exercise}<br /><br />Sets:{datas.sets}<br /><br />Reps:{datas.reps}<br /> <br /> Weight:{datas.weight}<br /><br /></li>
+          <button onClick={()=>deletebtn(datas.id)}>Delete</button>
+        </div>
         ))}
+        
       </ul>
 
     </div>
